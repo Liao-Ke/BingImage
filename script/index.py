@@ -60,7 +60,8 @@ if __name__ == "__main__":
         exit(0)
     os.makedirs(path, exist_ok=True)
 
-    with open(path + "/data.json", "a", encoding="utf-8") as f:
+    # 单日文件只保留最新响应；追加会拼接多个 JSON 根对象并破坏解析。
+    with open(path + "/data.json", "w", encoding="utf-8") as f:
         f.write(image_info[2])
 
     try:
